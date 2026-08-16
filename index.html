@@ -475,8 +475,9 @@
     margin-bottom:16px;
   }
   @media (max-width:920px){ form.entry-form{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ form.entry-form{ grid-template-columns:1fr; } }
 
-  .field{ display:flex; flex-direction:column; gap:4px; }
+  .field{ display:flex; flex-direction:column; gap:4px; min-width:0; }
   .field label{
     font-size:10.5px;
     text-transform:uppercase;
@@ -485,6 +486,8 @@
     font-weight:600;
   }
   .field input, .field select{
+    width:100%;
+    min-width:0;
     padding:7px 8px;
     border-radius:6px;
     border:1px solid var(--line);
@@ -494,6 +497,7 @@
     font-family:var(--font-body);
   }
   .field input[type=number]{ font-family:var(--font-mono); }
+  form.entry-form > .btn{ min-width:0; }
 
   .table-scroll{ overflow-x:auto; border:1px solid var(--line); border-radius:9px; }
   table{
