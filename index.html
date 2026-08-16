@@ -337,6 +337,14 @@
     font-weight:600;
     white-space:nowrap;
   }
+  .costline-total{
+    border-top:1px solid var(--line);
+    border-bottom:none;
+    margin-top:4px;
+    padding-top:12px;
+  }
+  .costline-total .label{ color:var(--ink-900); font-weight:600; }
+  .costline-total .amt{ font-size:16px; }
 
   .pill{
     display:inline-flex;
@@ -869,11 +877,13 @@ function renderCostBreakdown(){
     { label: "Other", filter: function(r){ return r.category === "Other" && r.recipient !== "Previous Owner"; } }
   ];
   var html = "";
+  var grandTotal = 0;
   groups.forEach(function(group){
     var g = group.label;
     var rows = data.filter(group.filter);
     if(rows.length === 0) return;
     var total = rows.reduce(function(a,r){ return a + Number(r.amount||0); }, 0);
+    grandTotal += total;
     var pendingRows = rows.filter(function(r){ return r.status === "Pending"; });
     var who = uniquePayers(rows);
     html += '<div class="costline">'
@@ -884,8 +894,12 @@ function renderCostBreakdown(){
   var toOwnerPaid = sumWhere(function(r){ return r.recipient === "Previous Owner" && r.status === "Paid"; });
   var untracked = CFG.targetToOwner - toOwnerPaid;
   if(untracked > 0){
+    grandTotal += untracked;
     html += '<div class="costline"><span class="label">Balance still owed to previous owner<span class="who">not yet logged</span></span>'
       + '<span class="amt" style="color:var(--warn)">' + formatINR(untracked) + '</span></div>';
+  }
+  if(html){
+    html += '<div class="costline costline-total"><span class="label">Total</span><span class="amt">' + formatINR(grandTotal) + '</span></div>';
   }
   document.getElementById("costBreakdown").innerHTML = html || '<div class="empty-hint">No entries yet.</div>';
 }
