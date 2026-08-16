@@ -859,10 +859,19 @@ function uniquePayers(rows){
 }
 
 function renderCostBreakdown(){
-  var groups = ["Property Payment", "Broker Fee", "Registry", "Mutation", "Lawyer Fees", "Loan Repayment", "Other"];
+  var groups = [
+    { label: "Property Payment", filter: function(r){ return r.recipient === "Previous Owner"; } },
+    { label: "Broker Fee", filter: function(r){ return r.category === "Broker Fee"; } },
+    { label: "Registry", filter: function(r){ return r.category === "Registry"; } },
+    { label: "Mutation", filter: function(r){ return r.category === "Mutation"; } },
+    { label: "Lawyer Fees", filter: function(r){ return r.category === "Lawyer Fees"; } },
+    { label: "Loan Repayment", filter: function(r){ return r.category === "Loan Repayment"; } },
+    { label: "Other", filter: function(r){ return r.category === "Other" && r.recipient !== "Previous Owner"; } }
+  ];
   var html = "";
-  groups.forEach(function(g){
-    var rows = data.filter(function(r){ return r.category === g; });
+  groups.forEach(function(group){
+    var g = group.label;
+    var rows = data.filter(group.filter);
     if(rows.length === 0) return;
     var total = rows.reduce(function(a,r){ return a + Number(r.amount||0); }, 0);
     var pendingRows = rows.filter(function(r){ return r.status === "Pending"; });
