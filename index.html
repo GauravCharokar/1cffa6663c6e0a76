@@ -391,17 +391,6 @@
   }
   .balance-legend .amt{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink-900); }
 
-  .settle-note{
-    margin-top:14px;
-    padding:12px 14px;
-    border-radius:8px;
-    background:var(--accent-soft);
-    border:1px solid var(--accent-soft-line);
-    font-size:13.5px;
-    color:var(--ink-700);
-  }
-  .settle-note strong{ color:var(--ink-900); }
-
   .ratio-row{
     display:flex;
     align-items:center;
@@ -600,7 +589,6 @@
         <span id="legendA"></span>
         <span id="legendB"></span>
       </div>
-      <div class="settle-note" id="settleNote"></div>
     </div>
   </section>
 
@@ -912,20 +900,6 @@ function renderContributions(){
     '<div class="a" style="width:' + aPct + '%"></div><div class="p" style="width:' + pPct + '%"></div>';
   document.getElementById("personAAmt").textContent = formatINR(aPaid);
   document.getElementById("personBAmt").textContent = formatINR(pPaid);
-
-  var ratioA = 0.5;
-  var targetA = totalPersonal * ratioA;
-  var diff = aPaid - targetA;
-  var note;
-  if(Math.abs(diff) < 1){
-    note = "Personal contributions are exactly on target for a 50/50 split.";
-  } else if(diff > 0){
-    note = CFG.personA + " has personally contributed <strong>" + formatINR(diff) + "</strong> more than a 50/50 split — " + CFG.personB + " owes " + CFG.personA + " this to settle.";
-  } else {
-    note = CFG.personB + " has personally contributed <strong>" + formatINR(Math.abs(diff)) + "</strong> more than a 50/50 split — " + CFG.personA + " owes " + CFG.personB + " this to settle.";
-  }
-  note += " (Excludes loan disbursements — only money paid from personal funds counts here.)";
-  document.getElementById("settleNote").innerHTML = note;
 }
 
 function renderLedger(){
